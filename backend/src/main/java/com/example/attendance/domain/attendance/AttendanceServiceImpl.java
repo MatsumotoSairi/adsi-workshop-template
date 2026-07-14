@@ -1,8 +1,7 @@
 package com.example.attendance.domain.attendance;
 
 import com.example.attendance.common.exception.BusinessException;
-import com.example.attendance.domain.attendance.dto.AttendanceResponse;
-import com.example.attendance.domain.attendance.dto.MonthlyAttendanceResponse;
+import com.example.attendance.domain.attendance.dto.*;
 import com.example.attendance.domain.employee.Employee;
 import com.example.attendance.domain.employee.EmployeeRepository;
 import org.springframework.http.HttpStatus;
@@ -104,5 +103,73 @@ public class AttendanceServiceImpl implements AttendanceService {
                 .toList();
 
         return new MonthlyAttendanceResponse(year, month, records);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<AdminAttendanceResponse> getAllMonthly(int year, int month, Long employeeId, Long departmentId) {
+        YearMonth yearMonth = YearMonth.of(year, month);
+        LocalDate start = yearMonth.atDay(1);
+        LocalDate end = yearMonth.atEndOfMonth();
+
+        return attendanceRepository.findAllFiltered(start, end, employeeId, departmentId)
+                .stream()
+                .map(AdminAttendanceResponse::from)
+                .toList();
+    }
+
+    @Override
+    @Transactional
+    public AdminAttendanceResponse modify(Long attendanceId, AttendanceModifyRequest request, Long adminId) {
+        Attendance attendance = attendanceRepository.findById(attendanceId)
+                .orElseThrow(() -> new BusinessException(
+                        "ATTENDANCE_NOT_FOUND", "勤怠レコードが見つかりません", HttpStatus.NOT_FOUND));
+
+        Employee admin = employeeRepository.findById(adminId)
+                .orElseThrow(() -> new BusinessException(
+                        "USER_NOT_FOUND", "管理者が見つかりません", HttpStatus.NOT_FOUND));
+
+        attendance.setClockIn(request.clockIn());
+        attendance.setClockOut(request.clockOut());
+        attendance.calculateWorkTime();
+        attendance.setModifiedBy(admin);
+        attendance.setModifiedReason(request.reason());
+
+        Attendance saved = attendanceRepository.save(attendance);
+        return AdminAttendanceResponse.from(saved);
+    }
+
+    @Override
+    @Transactional
+    public AdminAttendanceResponse createManual(AttendanceCreateRequest request, Long adminId) {
+        Employee employee = employeeRepository.findById(request.employeeId())
+                .orElseThrow(() -> new BusinessException(
+                        "EMPLOYEE_NOT_FOUND", "社員が見つかりません", HttpStatus.NOT_FOUND));
+
+        Optional<Attendance> existing = attendanceRepository
+                .findByEmployeeIdAndWorkDate(request.employeeId(), request.workDate());
+        if (existing.isPresent()) {
+            throw new BusinessException(
+                    "ATTENDANCE_ALREADY_EXISTS",
+                    "指定日には既に勤怠レコードが存在します",
+                    HttpStatus.CONFLICT);
+        }
+
+        Employee admin = employeeRepository.findById(adminId)
+                .orElseThrow(() -> new BusinessException(
+                        "USER_NOT_FOUND", "管理者が見つかりません", HttpStatus.NOT_FOUND));
+
+        Attendance attendance = Attendance.builder()
+                .employee(employee)
+                .workDate(request.workDate())
+                .clockIn(request.clockIn())
+                .clockOut(request.clockOut())
+                .modifiedBy(admin)
+                .modifiedReason(request.reason())
+                .build();
+        attendance.calculateWorkTime();
+
+        Attendance saved = attendanceRepository.save(attendance);
+        return AdminAttendanceResponse.from(saved);
     }
 }
