@@ -32,6 +32,7 @@ export interface MonthlyAttendance {
 
 export interface OvertimeRequestResponse {
   id: number;
+  applicantName: string;
   targetDate: string;
   expectedMinutes: number;
   reason: string;
