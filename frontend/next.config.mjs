@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
+const isSageMaker = process.env.SAGEMAKER === '1';
+const basePath = isSageMaker ? '/codeeditor/default/absports/3000' : '';
+
 const nextConfig = {
-  basePath: '/absports/3000',
+  basePath,
   async rewrites() {
     return [
       {

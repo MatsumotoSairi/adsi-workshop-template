@@ -1,3 +1,10 @@
+function getPrefix(): string {
+  if (typeof window === 'undefined') return '';
+  const path = window.location.pathname;
+  const match = path.match(/^(.*\/codeeditor\/default\/absports\/\d+)/);
+  return match ? match[1] : '';
+}
+
 export class ApiError extends Error {
   constructor(
     public status: number,
@@ -12,7 +19,8 @@ export async function apiFetch<T>(
   path: string,
   options: RequestInit = {},
 ): Promise<T> {
-  const res = await fetch(path, {
+  const url = `${getPrefix()}${path}`;
+  const res = await fetch(url, {
     ...options,
     credentials: 'include',
     headers: {
@@ -24,7 +32,7 @@ export async function apiFetch<T>(
   if (!res.ok) {
     if (res.status === 401) {
       if (typeof window !== 'undefined' && !path.includes('/auth/login')) {
-        window.location.href = '/login';
+        window.location.href = `${getPrefix()}/login`;
       }
     }
     const body = await res.json().catch(() => ({ error: 'UNKNOWN', message: 'エラーが発生しました' }));
