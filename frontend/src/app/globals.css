@@ -3,14 +3,15 @@
 @tailwind utilities;
 
 :root {
-  --background: #fef7ff;
-  --foreground: #2d1b69;
+  --background: #ff00ff;
+  --foreground: #00ff00;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: 'Segoe UI', 'Hiragino Sans', sans-serif;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='48' viewport='0 0 100 100' style='fill:black;font-size:24px;'><text y='50%'>✨</text></svg>") 16 0, auto;
 }
 
 @keyframes shake {
@@ -24,48 +25,93 @@ body {
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  25% { transform: translateY(-20px) rotate(5deg); }
-  50% { transform: translateY(-10px) rotate(-3deg); }
-  75% { transform: translateY(-25px) rotate(3deg); }
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  25% { transform: translateY(-30px) rotate(15deg) scale(1.3); }
+  50% { transform: translateY(-15px) rotate(-10deg) scale(0.8); }
+  75% { transform: translateY(-35px) rotate(10deg) scale(1.2); }
 }
 
 @keyframes rainbow {
-  0% { filter: hue-rotate(0deg); }
-  100% { filter: hue-rotate(360deg); }
+  0% { filter: hue-rotate(0deg) saturate(3); }
+  100% { filter: hue-rotate(360deg) saturate(3); }
 }
 
 @keyframes sparkle {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.3; transform: scale(0.5); }
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  25% { opacity: 0; transform: scale(2) rotate(90deg); }
+  50% { opacity: 1; transform: scale(0.3) rotate(180deg); }
+  75% { opacity: 0.5; transform: scale(1.5) rotate(270deg); }
 }
 
 @keyframes slideIn {
-  from { transform: translateY(30px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from { transform: translateY(30px) rotate(-5deg); opacity: 0; }
+  to { transform: translateY(0) rotate(0deg); opacity: 1; }
 }
 
 @keyframes wiggle {
-  0%, 100% { transform: rotate(-3deg); }
-  50% { transform: rotate(3deg); }
+  0%, 100% { transform: rotate(-10deg) scale(1); }
+  25% { transform: rotate(10deg) scale(1.2); }
+  50% { transform: rotate(-15deg) scale(0.9); }
+  75% { transform: rotate(12deg) scale(1.1); }
 }
 
 @keyframes gradient-move {
   0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+  25% { background-position: 100% 0%; }
+  50% { background-position: 100% 100%; }
+  75% { background-position: 0% 100%; }
   100% { background-position: 0% 50%; }
 }
 
+@keyframes disco {
+  0% { background-color: #ff0000; }
+  14% { background-color: #ff7700; }
+  28% { background-color: #ffff00; }
+  42% { background-color: #00ff00; }
+  57% { background-color: #0000ff; }
+  71% { background-color: #8b00ff; }
+  85% { background-color: #ff00ff; }
+  100% { background-color: #ff0000; }
+}
+
+@keyframes spin-crazy {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(90deg) scale(1.5); }
+  50% { transform: rotate(180deg) scale(0.5); }
+  75% { transform: rotate(270deg) scale(1.3); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes zoom-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+@keyframes strobe {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.2; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes neon-glow {
+  0%, 100% { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ff00de, 0 0 40px #ff00de, 0 0 50px #ff00de; }
+  50% { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #00ffff, 0 0 40px #00ffff, 0 0 50px #00ffff; }
+}
+
 .animate-float {
-  animation: float 3s ease-in-out infinite;
+  animation: float 2s ease-in-out infinite;
 }
 
 .animate-rainbow {
-  animation: rainbow 4s linear infinite;
+  animation: rainbow 2s linear infinite;
 }
 
 .animate-sparkle {
-  animation: sparkle 1.5s ease-in-out infinite;
+  animation: sparkle 0.8s ease-in-out infinite;
 }
 
 .animate-slide-in {
@@ -73,10 +119,34 @@ body {
 }
 
 .animate-wiggle {
-  animation: wiggle 0.5s ease-in-out infinite;
+  animation: wiggle 0.3s ease-in-out infinite;
 }
 
 .animate-gradient {
-  background-size: 200% 200%;
-  animation: gradient-move 3s ease infinite;
+  background-size: 400% 400%;
+  animation: gradient-move 2s ease infinite;
+}
+
+.animate-disco {
+  animation: disco 1s linear infinite;
+}
+
+.animate-spin-crazy {
+  animation: spin-crazy 2s linear infinite;
+}
+
+.animate-zoom-pulse {
+  animation: zoom-pulse 0.5s ease-in-out infinite;
+}
+
+.animate-strobe {
+  animation: strobe 0.2s linear infinite;
+}
+
+.animate-marquee {
+  animation: marquee 3s linear infinite;
+}
+
+.animate-neon {
+  animation: neon-glow 1s ease-in-out infinite;
 }

@@ -4,19 +4,10 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { apiFetch, ApiError } from '@/lib/api-client';
 
-const FLOATING_EMOJIS = [
-  { emoji: '🌸', top: '5%', left: '8%', delay: '0s', duration: '3s' },
-  { emoji: '⭐', top: '15%', left: '85%', delay: '0.5s', duration: '2.5s' },
-  { emoji: '🌈', top: '70%', left: '5%', delay: '1s', duration: '4s' },
-  { emoji: '💼', top: '80%', left: '88%', delay: '1.5s', duration: '3.5s' },
-  { emoji: '⏰', top: '10%', left: '45%', delay: '0.3s', duration: '2.8s' },
-  { emoji: '✨', top: '60%', left: '75%', delay: '2s', duration: '2s' },
-  { emoji: '🎀', top: '40%', left: '3%', delay: '0.8s', duration: '3.2s' },
-  { emoji: '🦋', top: '25%', left: '92%', delay: '1.2s', duration: '4.5s' },
-  { emoji: '🍭', top: '85%', left: '40%', delay: '0.7s', duration: '3.8s' },
-  { emoji: '💎', top: '50%', left: '95%', delay: '1.8s', duration: '2.2s' },
-  { emoji: '🎵', top: '35%', left: '12%', delay: '2.5s', duration: '3s' },
-  { emoji: '🌙', top: '90%', left: '70%', delay: '0.2s', duration: '4.2s' },
+const CHAOS_EMOJIS = [
+  '🌸', '⭐', '🌈', '💼', '⏰', '✨', '🎀', '🦋', '🍭', '💎',
+  '🎵', '🌙', '🔥', '💥', '🎉', '🎊', '🦄', '🍩', '🎪', '🌺',
+  '🐱', '🐶', '🎸', '🏀', '🎯', '🍕', '🚀', '💫', '🌟', '🎆',
 ];
 
 export default function LoginPage() {
@@ -50,65 +41,76 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      {/* Animated gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-pink-200 via-yellow-100 via-cyan-200 to-purple-200 animate-gradient" />
+      {/* DISCO BACKGROUND */}
+      <div className="absolute inset-0 animate-disco" />
+      <div className="absolute inset-0 bg-gradient-to-br from-red-500/30 via-yellow-500/30 via-green-500/30 via-blue-500/30 to-purple-500/30 animate-gradient" />
 
-      {/* Glowing orbs */}
-      <div className="absolute inset-0">
-        <div className="absolute top-10 left-10 w-96 h-96 bg-pink-300/50 rounded-full blur-3xl animate-float" />
-        <div className="absolute top-1/3 right-10 w-80 h-80 bg-yellow-200/50 rounded-full blur-3xl animate-float" style={{ animationDelay: '1s' }} />
-        <div className="absolute bottom-10 left-1/4 w-72 h-72 bg-cyan-300/50 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
-        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-purple-300/50 rounded-full blur-3xl animate-float" style={{ animationDelay: '0.5s' }} />
-        <div className="absolute top-1/2 left-1/2 w-56 h-56 bg-lime-200/40 rounded-full blur-3xl animate-float" style={{ animationDelay: '1.5s' }} />
-      </div>
+      {/* STROBING OVERLAY */}
+      <div className="absolute inset-0 bg-white/20 animate-strobe" />
 
-      {/* Floating emojis */}
-      {FLOATING_EMOJIS.map((item, i) => (
+      {/* HUGE SPINNING BACKGROUND EMOJIS */}
+      <div className="absolute top-0 left-0 text-[200px] animate-spin-crazy opacity-30">🌈</div>
+      <div className="absolute bottom-0 right-0 text-[180px] animate-spin-crazy opacity-30" style={{ animationDelay: '1s' }}>🦄</div>
+      <div className="absolute top-1/2 left-0 text-[150px] animate-spin-crazy opacity-20" style={{ animationDelay: '0.5s', animationDirection: 'reverse' }}>🎪</div>
+
+      {/* 30 FLOATING CHAOTIC EMOJIS */}
+      {CHAOS_EMOJIS.map((emoji, i) => (
         <div
           key={i}
-          className="absolute animate-float text-4xl select-none"
+          className="absolute animate-float select-none"
           style={{
-            top: item.top,
-            left: item.left,
-            animationDelay: item.delay,
-            animationDuration: item.duration,
+            fontSize: `${30 + (i % 5) * 15}px`,
+            top: `${(i * 3.3) % 100}%`,
+            left: `${(i * 7.1) % 100}%`,
+            animationDelay: `${i * 0.2}s`,
+            animationDuration: `${1.5 + (i % 4) * 0.5}s`,
           }}
         >
-          {item.emoji}
+          {emoji}
         </div>
       ))}
 
-      {/* Sparkle particles */}
-      {Array.from({ length: 20 }).map((_, i) => (
+      {/* SPARKLE PARTICLE EXPLOSION */}
+      {Array.from({ length: 50 }).map((_, i) => (
         <div
-          key={`sparkle-${i}`}
-          className="absolute w-2 h-2 bg-white rounded-full animate-sparkle"
+          key={`s-${i}`}
+          className="absolute rounded-full animate-sparkle"
           style={{
-            top: `${Math.random() * 100}%`,
-            left: `${Math.random() * 100}%`,
-            animationDelay: `${Math.random() * 3}s`,
-            animationDuration: `${1 + Math.random() * 2}s`,
+            width: `${4 + (i % 8)}px`,
+            height: `${4 + (i % 8)}px`,
+            backgroundColor: ['#ff0000', '#ff7700', '#ffff00', '#00ff00', '#0077ff', '#8b00ff', '#ff00ff'][i % 7],
+            top: `${(i * 2) % 100}%`,
+            left: `${(i * 3.7) % 100}%`,
+            animationDelay: `${i * 0.1}s`,
+            animationDuration: `${0.5 + (i % 5) * 0.3}s`,
           }}
         />
       ))}
 
-      {/* Login card */}
-      <div className="relative bg-white/60 backdrop-blur-lg p-8 rounded-3xl shadow-2xl w-full max-w-sm border-2 border-white/70 z-10 animate-slide-in">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-r from-pink-400 via-purple-400 to-cyan-400 mb-4 shadow-xl animate-rainbow">
-            <span className="text-5xl animate-wiggle">🕐</span>
+      {/* MARQUEE */}
+      <div className="absolute top-2 left-0 w-full overflow-hidden z-20">
+        <div className="animate-marquee whitespace-nowrap text-2xl font-bold text-yellow-300 drop-shadow-lg" style={{ textShadow: '2px 2px 0 #ff0000, -2px -2px 0 #0000ff' }}>
+          🎉🎉🎉 勤怠管理システムへようこそ！！！ 今日も元気に出勤しよう！！！ 🎉🎉🎉 WELCOME!!! LET&apos;S GOOOOO!!! 🚀🚀🚀
+        </div>
+      </div>
+
+      {/* LOGIN CARD */}
+      <div className="relative bg-gradient-to-br from-pink-200/80 via-yellow-200/80 to-cyan-200/80 backdrop-blur-sm p-8 rounded-3xl shadow-2xl w-full max-w-sm border-4 border-dashed border-purple-500 z-10 animate-zoom-pulse">
+        <div className="text-center mb-6">
+          <div className="inline-flex items-center justify-center w-28 h-28 rounded-full bg-gradient-to-r from-red-400 via-yellow-400 via-green-400 to-blue-400 mb-4 shadow-xl animate-spin" style={{ animationDuration: '3s' }}>
+            <span className="text-6xl animate-wiggle">🕐</span>
           </div>
-          <h1 className="text-3xl font-extrabold bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 bg-clip-text text-transparent animate-rainbow">
+          <h1 className="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-yellow-500 via-green-500 to-blue-500 animate-rainbow animate-neon">
             勤怠管理
           </h1>
-          <p className="text-sm text-purple-400 mt-2 font-bold">
-            ✨ Welcome back! ログインしてね 🎉
+          <p className="text-lg text-purple-600 mt-2 font-black animate-zoom-pulse">
+            ✨🎊 ログインしてね 🎊✨
           </p>
         </div>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="animate-slide-in" style={{ animationDelay: '0.1s' }}>
-            <label htmlFor="email" className="block text-sm font-bold text-pink-500 mb-1">
-              📧 メールアドレス
+          <div>
+            <label htmlFor="email" className="block text-sm font-black text-red-500 mb-1 animate-wiggle">
+              📧💌 メールアドレス 💌📧
             </label>
             <input
               id="email"
@@ -117,12 +119,12 @@ export default function LoginPage() {
               onChange={(e) => setEmail(e.target.value)}
               required
               placeholder="example@company.com"
-              className="w-full px-4 py-3 border-2 border-pink-200 rounded-2xl focus:outline-none focus:ring-4 focus:ring-pink-200 focus:border-pink-400 bg-pink-50/50 transition-all placeholder:text-pink-300 hover:border-pink-300 hover:shadow-lg hover:shadow-pink-100"
+              className="w-full px-4 py-3 border-4 border-pink-400 rounded-2xl focus:outline-none focus:ring-4 focus:ring-yellow-400 focus:border-red-500 bg-white/70 transition-all placeholder:text-pink-300 font-bold text-purple-700 hover:scale-105 hover:rotate-1"
             />
           </div>
-          <div className="animate-slide-in" style={{ animationDelay: '0.2s' }}>
-            <label htmlFor="password" className="block text-sm font-bold text-cyan-500 mb-1">
-              🔑 パスワード
+          <div>
+            <label htmlFor="password" className="block text-sm font-black text-blue-500 mb-1 animate-wiggle" style={{ animationDelay: '0.1s' }}>
+              🔑🗝️ パスワード 🗝️🔑
             </label>
             <input
               id="password"
@@ -131,24 +133,30 @@ export default function LoginPage() {
               onChange={(e) => setPassword(e.target.value)}
               required
               placeholder="••••••••"
-              className="w-full px-4 py-3 border-2 border-cyan-200 rounded-2xl focus:outline-none focus:ring-4 focus:ring-cyan-200 focus:border-cyan-400 bg-cyan-50/50 transition-all placeholder:text-cyan-300 hover:border-cyan-300 hover:shadow-lg hover:shadow-cyan-100"
+              className="w-full px-4 py-3 border-4 border-cyan-400 rounded-2xl focus:outline-none focus:ring-4 focus:ring-green-400 focus:border-blue-500 bg-white/70 transition-all placeholder:text-cyan-300 font-bold text-purple-700 hover:scale-105 hover:-rotate-1"
             />
           </div>
           {error && (
-            <div className="bg-red-50 border-2 border-red-200 rounded-2xl p-3 animate-shake">
-              <p className="text-red-500 text-sm font-medium">⚠️ {error}</p>
+            <div className="bg-red-300 border-4 border-red-600 rounded-2xl p-3 animate-shake">
+              <p className="text-red-900 text-sm font-black">🚨🚨🚨 {error} 🚨🚨🚨</p>
             </div>
           )}
-          <div className="animate-slide-in" style={{ animationDelay: '0.3s' }}>
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-3.5 px-4 bg-gradient-to-r from-pink-400 via-purple-400 to-cyan-400 text-white rounded-2xl hover:from-pink-500 hover:via-purple-500 hover:to-cyan-500 disabled:opacity-50 font-bold text-lg shadow-xl shadow-purple-200 transition-all hover:shadow-2xl hover:shadow-purple-300 hover:scale-110 active:scale-95 animate-gradient"
-            >
-              {loading ? '✨ ログイン中... ✨' : '🚀 ログイン 🚀'}
-            </button>
-          </div>
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full py-4 px-4 bg-gradient-to-r from-red-500 via-yellow-500 via-green-500 to-blue-500 text-white rounded-2xl disabled:opacity-50 font-black text-xl shadow-2xl transition-all hover:scale-125 active:scale-75 animate-gradient border-4 border-white"
+            style={{ textShadow: '2px 2px 0 #000' }}
+          >
+            {loading ? '💫💫💫 ログイン中... 💫💫💫' : '🚀🔥 ログイン 🔥🚀'}
+          </button>
         </form>
+      </div>
+
+      {/* BOTTOM MARQUEE */}
+      <div className="absolute bottom-2 left-0 w-full overflow-hidden z-20">
+        <div className="animate-marquee whitespace-nowrap text-xl font-bold text-lime-300" style={{ animationDirection: 'reverse', textShadow: '2px 2px 0 #ff00ff' }}>
+          💼💼💼 残業は申請してから！ 部門長の承認が必要です！ 💼💼💼 OVERTIME REQUEST REQUIRED!!! 📝📝📝
+        </div>
       </div>
     </div>
   );
